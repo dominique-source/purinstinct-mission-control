@@ -88,6 +88,29 @@ export function isState(value: unknown): value is State {
       (!s.archivedVanierFunding ||
         !validLifecycle(s.archivedVanierFunding) ||
         !Array.isArray(s.archivedVanierFunding.unlockConditions))) ||
+    (s.fundingTracker !== undefined &&
+      (!s.fundingTracker ||
+        typeof s.fundingTracker !== "object" ||
+        !Number.isFinite(s.fundingTracker.target) ||
+        s.fundingTracker.target <= 0 ||
+        s.fundingTracker.target > 1000000000 ||
+        !Array.isArray(s.fundingTracker.entries) ||
+        new Set(s.fundingTracker.entries.map((e) => e?.id)).size !== s.fundingTracker.entries.length ||
+        s.fundingTracker.entries.some((e) =>
+          !e ||
+          typeof e.id !== "string" ||
+          !e.id ||
+          typeof e.source !== "string" ||
+          !e.source.trim() ||
+          !["sponsors", "media", "schools", "public", "elected", "grants", "sales", "loans", "supplier", "other"].includes(e.type) ||
+          !["prospect", "negotiating", "confirmed", "received"].includes(e.status) ||
+          !Number.isFinite(e.amount) ||
+          e.amount <= 0 ||
+          e.amount > 1000000000 ||
+          (e.note !== undefined && typeof e.note !== "string") ||
+          typeof e.updatedAt !== "string" ||
+          !Number.isFinite(Date.parse(e.updatedAt))
+        ))) ||
     (s.dailyActions !== undefined && !validDailyActions(s.dailyActions)) ||
     (s.contentUpdates !== undefined &&
       (!Array.isArray(s.contentUpdates) ||
