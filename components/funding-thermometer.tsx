@@ -25,7 +25,6 @@ const statuses: { value: FundingStatus; label: string }[] = [
 ];
 const cad = (v: number) => new Intl.NumberFormat("fr-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 }).format(v);
 const label = (v: FundingSource) => categories.find((c) => c.value === v)?.label ?? v;
-const statusLabel = (v: FundingStatus) => statuses.find((s) => s.value === v)?.label ?? v;
 
 export function FundingThermometer() {
   const { state, ready, update } = useStudio();
@@ -94,7 +93,7 @@ export function FundingThermometer() {
     e.preventDefault();
     const value = Number(goal);
     if (!Number.isFinite(value) || value <= 0 || value > 1000000000) {
-      setMessage("L'objectif doit être un montant positif réaliste.");
+      setMessage("L’objectif doit être un montant positif réaliste.");
       return;
     }
     update((s) => ({
@@ -114,7 +113,7 @@ export function FundingThermometer() {
           <p>Suivi quotidien du capital à mobiliser pour le lancement.</p>
         </div>
         <button type="button" className="fund-action" onClick={() => { setGoal(String(target)); setEditingGoal(!editingGoal); }} disabled={!ready}>
-          Modifier l'objectif
+          Modifier l’objectif
         </button>
       </header>
       {editingGoal && (
@@ -143,7 +142,7 @@ export function FundingThermometer() {
           </div>
         </div>
       </div>
-      <p className="fund-caveat">Le montant « sécurisé » comprend seulement les engagements fermes et les fonds réellement disponibles. Une lettre d'intention, une soumission, une demande de subvention ou une proposition non signée restent des pistes. Un étalement fournisseur constitue du financement, pas un don.</p>
+      <p className="fund-caveat">Le montant « sécurisé » comprend seulement les engagements fermes et les fonds réellement disponibles. Une lettre d’intention, une soumission, une demande de subvention ou une proposition non signée restent des pistes. Un étalement fournisseur constitue du financement, pas un don.</p>
       <div className="fund-list-head">
         <h3>Sources de financement <span>{entries.length}</span></h3>
         <button type="button" className="fund-add" onClick={() => setShowForm(!showForm)} disabled={!ready}>{showForm ? "Fermer" : "+ Ajouter une source"}</button>
@@ -170,7 +169,7 @@ export function FundingThermometer() {
           ))}
         </ul>
       ) : (
-        <p className="fund-empty">Aucun montant enregistré pour le moment. L'objectif de 500 000 $ est une hypothèse de financement, pas un montant déjà obtenu.</p>
+        <p className="fund-empty">Aucun montant enregistré pour le moment. L’objectif de 500 000 $ est une hypothèse de financement, pas un montant déjà obtenu.</p>
       )}
       <p className="fund-status-text" role="status">{message}</p>
       <p className="fund-storage-note">Les données sont enregistrées dans la sauvegarde locale de Mission Control sur cet appareil. Elles ne se synchronisent pas encore entre tes appareils.</p>
