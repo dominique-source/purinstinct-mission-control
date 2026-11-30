@@ -11,6 +11,18 @@ export type MediaBrief = {
   resources: { title: string; status: string; url: string }[];
   activity: { at: string; text: string }[];
 };
+export type FundingSource = "sponsors" | "media" | "schools" | "public" | "elected" | "grants" | "sales" | "loans" | "supplier" | "other";
+export type FundingStatus = "prospect" | "negotiating" | "confirmed" | "received";
+export type FundingEntry = {
+  id: string;
+  source: string;
+  type: FundingSource;
+  status: FundingStatus;
+  amount: number;
+  note?: string;
+  updatedAt: string;
+};
+export type FundingTracker = { target: number; entries: FundingEntry[] };
 export type LifecycleStatus = "active" | "completed" | "cancelled";
 export type Lifecycle = {
   status?: LifecycleStatus;
@@ -79,6 +91,7 @@ export type Settings = {
   funding: number;
 };
 export type State = {
+  fundingTracker?: FundingTracker;
   dailyActions?: DailyAction[];
   archivedVanierFunding?: World;
   briefingMediaWorldId?: string;
