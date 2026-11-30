@@ -27,6 +27,7 @@ import { isClosed, missionLifecycle } from "@/lib/lifecycle";
 import { actionable } from "@/lib/engine";
 import type { World } from "@/types";
 import { DailyPlan } from "./daily-plan";
+import { FundingThermometer } from "./funding-thermometer";
 import { NewProject } from "./new-project";
 import { useStudio } from "./provider";
 import { Shell } from "./shell";
@@ -447,6 +448,7 @@ export function Dashboard() {
             </Link>
           </section>
         </section>
+        <FundingThermometer />
         <DailyPlan />
         <div className="mobile-xp-strip">
           <Zap size={22} />
